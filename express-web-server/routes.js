@@ -2,7 +2,6 @@ import e from "express";
 
 const router = e.Router();
 
-// path / (default)
 router.get("/", (_, res) => {
   res.send("Ini adalah halaman home");
 });
@@ -11,13 +10,21 @@ router.all("/", (_, res) => {
   res.status(405).send("Halaman tidak dapat diakses dengan method tersebut");
 });
 
-// path /about
 router.get("/about", (_, res) => {
   res.send("Ini adalah halaman about");
 });
 // send respone method not allowed for all method except get method
 router.all("/about", (_, res) => {
   res.status(405).send("Halaman tidak dapat diakses dengan method tersebut");
+});
+
+app.get("/hello", (_, res) => {
+  res.send("Hello Stranger");
+});
+router.get("/hello/:name", (req, res) => {
+  // get path parameter
+  const { name } = req.params;
+  res.send(`Hello, ${name}!`);
 });
 
 // send response not found to path that not specified first
