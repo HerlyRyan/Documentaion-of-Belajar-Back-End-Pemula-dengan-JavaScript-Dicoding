@@ -5,6 +5,7 @@ const app = e();
 const port = 3000;
 const host = "localhost";
 
+app.use(e.json());
 app.use("/", router);
 
 app.listen(port, host, () => {

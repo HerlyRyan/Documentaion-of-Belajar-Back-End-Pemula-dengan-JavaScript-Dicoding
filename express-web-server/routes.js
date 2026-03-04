@@ -33,6 +33,16 @@ router.get("/hello/:name", (req, res) => {
   }
 });
 
+router.post("/login", (req, res) => {
+    const {username, password} = req.body;
+
+    if (password !== "12345678") {
+        res.status(401).send("Credential tidak ditemukan")
+    }
+
+    res.send(`Selamat Datang, ${username}!`)
+})
+
 // send response not found to path that not specified first
 router.use((_, res) => {
   res.status(404).send("Halaman tidak ditemukan");
