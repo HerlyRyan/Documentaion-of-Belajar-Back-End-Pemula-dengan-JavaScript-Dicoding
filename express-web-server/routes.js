@@ -18,13 +18,19 @@ router.all("/about", (_, res) => {
   res.status(405).send("Halaman tidak dapat diakses dengan method tersebut");
 });
 
-app.get("/hello", (_, res) => {
+router.get("/hello", (_, res) => {
   res.send("Hello Stranger");
 });
 router.get("/hello/:name", (req, res) => {
   // get path parameter
   const { name } = req.params;
-  res.send(`Hello, ${name}!`);
+  // get query parameter
+  const { lang } = req.query;
+  if (lang === "id") {
+    res.send(`Hai, ${name}!`);
+  } else {
+    res.send(`Hello, ${name}!`);
+  }
 });
 
 // send response not found to path that not specified first
